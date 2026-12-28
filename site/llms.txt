@@ -1,0 +1,43 @@
+# Miscift Classroom
+
+Run a classroom timer, pick names and plan group rotations on one screen.
+
+A teacher should be able to start a short activity without setting up student profiles. Classroom begins with numbered seats. The same approach works for a workshop with temporary groups, a reading circle or a series of practical stations.
+
+Seat numbers, names, board text and assignments stay in the open page. Clear the roster and board separately. Print jobs can retain a copy of a plan.
+
+Built by Mic Ian Aron.
+
+- [Class tools tools](https://class.miscift.com/class-tools)
+- [Lesson planning tools](https://class.miscift.com/lesson-planning)
+- [Classroom timer](https://class.miscift.com/classroom-timer)
+- [Random name picker](https://class.miscift.com/random-name-picker)
+- [Group maker](https://class.miscift.com/group-maker)
+- [Station rotation planner](https://class.miscift.com/station-rotation-planner)
+- [Projector board](https://class.miscift.com/projector-board)
+- [All tools](https://class.miscift.com/tools)
+- [Todas las herramientas](https://class.miscift.com/tools-es)
+- [Tous les outils](https://class.miscift.com/tools-fr)
+- [Todas as ferramentas](https://class.miscift.com/tools-pt)
+- [Alle Werkzeuge](https://class.miscift.com/tools-de)
+- [About Miscift Classroom](https://class.miscift.com/about)
+- [Miscift Classroom documentation](https://class.miscift.com/docs)
+- [Miscift Classroom guides](https://class.miscift.com/guides)
+- [Miscift Classroom knowledge base](https://class.miscift.com/info)
+- [Privacy policy](https://class.miscift.com/privacy)
+- [Terms of service](https://class.miscift.com/terms)
+- [License and attribution](https://class.miscift.com/license)
+- [Contact Miscift Classroom](https://class.miscift.com/contact)
+- [Project status](https://class.miscift.com/status)
+- [Help and support](https://class.miscift.com/support)
+- [Security and compliance](https://class.miscift.com/security-and-compliance)
+- [Legal information](https://class.miscift.com/legal)
+- [Project principles](https://class.miscift.com/manifesto)
+- [Review guidelines](https://class.miscift.com/review-guidelines)
+- [Support Miscift Classroom](https://class.miscift.com/donate)
+- [Donation terms](https://class.miscift.com/donation-terms)
+- [One activity or a full rotation](https://class.miscift.com/comparisons)
+- [Miscift Classroom benchmarks](https://class.miscift.com/benchmarks)
+- [Countries and languages](https://class.miscift.com/countries)
+- [Plan four classroom stations](https://class.miscift.com/video-plan-four-classroom-stations)
+- [Miscift Classroom media library](https://class.miscift.com/media-library)

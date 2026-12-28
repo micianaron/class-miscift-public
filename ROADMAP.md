@@ -1,8 +1,5 @@
-# Classroom roadmap
+# Miscift Classroom verification priorities
 
-1. Prototype a projector timer, group maker and name picker using browser APIs.
-2. Test a complete task on phones and desktops with keyboard and touch controls.
-3. Check timer drift after a tab resumes and ensure every participant appears exactly once per grouping.
-4. Publish reproducible results and a versioned release after review.
+Test projector readability, sleep and resume and audio on classroom hardware. The timer cannot wake a device. Grouping reduces repeat pairs without guaranteeing elimination.
 
-There is no announced launch date.
+[See measured checks](benchmarks/README.md).

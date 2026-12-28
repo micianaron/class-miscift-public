@@ -1,0 +1,22 @@
+{
+  "classroom-timer": [
+    "One second countdown",
+    "00:00"
+  ],
+  "random-name-picker": [
+    "Four seats, four draws, no repeats",
+    "4"
+  ],
+  "group-maker": [
+    "23 seats split five ways",
+    "5, 5, 5, 4, 4"
+  ],
+  "station-rotation-planner": [
+    "Group 1 across four rounds",
+    "Read \u2192 Build \u2192 Test \u2192 Discuss"
+  ],
+  "projector-board": [
+    "Enter, project and exit",
+    "Read twice"
+  ]
+}

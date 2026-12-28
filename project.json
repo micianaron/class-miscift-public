@@ -1,9 +1,13 @@
 {
   "name": "Miscift Classroom",
-  "status": "released",
+  "status": "live",
   "repository": "https://github.com/micianaron/class-miscift-public",
   "release": "v1.0.0",
   "benchmarks": "benchmarks/README.md",
   "releases": "https://github.com/micianaron/class-miscift-public/releases",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "website": "https://class.miscift.com/",
+  "tools": 5,
+  "guides": "https://class.miscift.com/guides",
+  "results": "https://class.miscift.com/benchmarks"
 }

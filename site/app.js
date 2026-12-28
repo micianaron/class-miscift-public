@@ -3,8 +3,8 @@ const $ = (id) => document.getElementById(id),
   all = (q) => [...document.querySelectorAll(q)],
   val = (id) => $(id).value,
   num = (id) => Number(val(id)),
-  on = (id, f) => $(id).addEventListener("click", f),
-  put = (id, v) => ($(id).textContent = v);
+  on = (id, f) => $(id)?.addEventListener("click", f),
+  put = (id, v) => $(id) && ($(id).textContent = v);
 const clock = (s) =>
   Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 function download(name, data, type = "text/plain;charset=utf-8") {
@@ -31,24 +31,8 @@ function notice(s) {
   document.body.append(t);
   setTimeout(() => t.remove(), 3200);
 }
-function tabs(cb = () => {}) {
-  all("[data-tab]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        all("[data-tab]").forEach((x) =>
-          x.setAttribute("aria-pressed", x === b),
-        );
-        all("[data-panel]").forEach(
-          (x) =>
-            (x.hidden = !x.dataset.panel.split(" ").includes(b.dataset.tab)),
-        );
-        cb(b.dataset.tab);
-      }),
-  );
-  all("[data-tab]")[0].click();
-}
 function read(id, fn) {
-  $(id).onchange = async () => {
+  if ($(id)) $(id).onchange = async () => {
     let f = $(id).files[0];
     if (!f) return;
     $(id).value = "";
@@ -61,6 +45,7 @@ function read(id, fn) {
     }
   };
 }
+const [task,variantId] = $("tool").dataset.route.split(":");
 let mode,
   running = false,
   end,
@@ -121,7 +106,7 @@ function display() {
       ? "Round " + (round + 1) + " of " + stations.length
       : "",
   );
-  $("next").disabled = round >= stations.length - 1 || !groups.length;
+  if($("next")) $("next").disabled = round >= stations.length - 1 || !groups.length;
   for (const el of all("[data-tab]"))
     el.disabled = running && el.dataset.tab !== mode;
   for (const el of all("#min,#sec,[data-min],#roster,#names,#size,#seats,#mix"))
@@ -130,6 +115,7 @@ function display() {
   $("go").disabled = $("plus").disabled = invalid;
 }
 function reset() {
+  if(! $("min"))return drawGroups();
   running = false;
   round = 0;
   const m = num("min"),
@@ -216,7 +202,7 @@ for (let el of all("[data-min]"))
     $("sec").value = 0;
     reset();
   };
-$("min").oninput = $("sec").oninput = reset;
+if($("min")) $("min").oninput = $("sec").oninput = reset;
 function picker() {
   put(
     "left",
@@ -243,14 +229,14 @@ on("pick", () => {
   picker();
 });
 on("refill", refill);
-$("exclude").onchange = refill;
+if($("exclude")) $("exclude").onchange = refill;
 function roster() {
   people = lines("roster");
   prior.clear();
   put("count", people.length + " entries");
   if (people.length > 150) people = [];
-  refill();
-  group();
+  if($("pick"))refill();
+  if($("groups"))group();
 }
 function seats() {
   const n = num("size");
@@ -267,7 +253,7 @@ on("clear", () => {
   $("roster").value = "";
   roster();
 });
-$("roster").oninput = roster;
+if($("roster")) $("roster").oninput = roster;
 function pairs(arr) {
   let result = new Set();
   for (let g of arr)
@@ -277,7 +263,7 @@ function pairs(arr) {
   return result;
 }
 function group() {
-  stations = lines("names");
+  stations = $("names") ? lines("names") : [];
   let n = mode === "stations" ? stations.length : num("n");
   groups = [];
   if (
@@ -341,7 +327,7 @@ function drawGroups() {
   }
 }
 on("mix", group);
-$("n").oninput = $("names").oninput = group;
+for(const el of all("#n,#names")) el.oninput=group;
 on("print", () => {
   if ($("stage").classList.contains("project")) project();
   window.print();
@@ -362,7 +348,7 @@ function board() {
   put("signal", val("activity"));
   put("note", val("instructions"));
 }
-$("instructions").oninput = $("activity").onchange = board;
+if($("instructions")) $("instructions").oninput = $("activity").onchange = board;
 on("dice", () => {
   const n = num("sides");
   if (Number.isInteger(n) && n > 1 && n <= 1000)
@@ -374,12 +360,9 @@ on("blank", () => {
   put("roll", "");
   board();
 });
-seats();
-board();
-tabs((t) => {
-  if (mode === t) return;
-  mode = t;
-  put("title", t === "stations" ? "Time per station" : "Set the timer");
-  if (["groups", "stations"].includes(mode)) group();
-  else reset();
-});
+
+mode=task;
+if ($("roster")) seats();
+if (mode==="board") board();
+if ($("title")) put("title",mode==="stations"?"Time per station":"Set the timer");
+if ($("min")) reset();

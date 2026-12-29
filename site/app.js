@@ -90,16 +90,21 @@ function display() {
     "--pct",
     (total ? (100 * remain) / total : 0) + "%",
   );
-  put(
-    "go",
-    running
-      ? "Pause"
-      : remain === 0
-        ? "Restart"
-        : remain < total
-          ? "Resume"
-          : "Start",
-  );
+  // Keep the icon mounted while the timer label changes.
+  const go = $("go");
+  const label = running ? "Pause" : remain === 0 ? "Restart" : remain < total ? "Resume" : "Start";
+  if (go.dataset.action !== label) {
+    const icon = go.querySelector(".mi-start");
+    if (icon) {
+      const strokes = running ? ["M8 5V19", "M16 5V19"]
+        : remain === 0 ? ["M21 10A9 9 0 1 0 20 16", "M21 4V10H15"] : ["M6 5Q6 2 9 4L20 11Q21 12 20 13L9 20Q6 22 6 19Z", "M10 10V14"];
+      icon.querySelectorAll("path").forEach((path, i) => path.setAttribute("d", strokes[i]));
+      go.lastChild.textContent = " " + (window.wordFor?.(label) || label);
+    } else {
+      go.textContent = window.wordFor?.(label) || label;
+    }
+    go.dataset.action = label;
+  }
   put(
     "round",
     mode === "stations"

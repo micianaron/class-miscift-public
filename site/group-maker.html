@@ -22,7 +22,7 @@
                 </div>
             </div>
         </header>
-<nav class="breadcrumb-nav" aria-label="Breadcrumb"><a href="index.html">Home</a> › <a href="class-tools.html">Class tools</a> › <span class="breadcrumb-current">Group maker</span></nav><div class="hero task-header"><h1>Group maker</h1><p>Enter the class size, select Use seat numbers and choose how many groups to form. Use Regroup for a new arrangement.</p></div><main id="content" class="site-tools"><section data-route="groups" id="tool">
+<nav class="breadcrumb-nav" aria-label="Breadcrumb"><a href="index.html">Home</a> › <a href="class-tools.html">Class tools</a> › <span class="breadcrumb-current">Group maker</span></nav><div class="hero task-header"><h1>Group maker</h1><p>Set the class size, choose Use seat numbers and enter the number of groups. Check the first arrangement, then use Regroup if you want a different mix.</p></div><main id="content" class="site-tools"><section data-route="groups" id="tool">
 <noscript>Enable JavaScript to use these local tools.</noscript>
 
 <div class="split">
@@ -34,13 +34,9 @@
 <div id="groups"></div>
 <div class="row controls">
 <button id="mix">
-<svg aria-hidden="true" class="icon" fill="currentColor" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-<path d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6V160H352c-10.1 0-19.6 4.7-25.6 12.8L284 229.3 244 176l31.2-41.6C293.3 110.2 321.8 96 352 96h32V64c0-12.9 7.8-24.6 19.8-29.6zM164 282.7L204 336l-31.2 41.6C154.7 401.8 126.2 416 96 416H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H96c10.1 0 19.6-4.7 25.6-12.8L164 282.7zm274.6 188c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6V416H352c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H96c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8h32V320c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z"></path>
-</svg>
+<svg aria-hidden="true" class="icon mi-shuffle" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6H5C11 6 12 18 18 18H22M19 15L22 18L19 21"/><path class="mi-detail" d="M2 18H5Q8 18 10 15M14 9Q16 6 19 6H22M19 3L22 6L19 9"/></svg>
                   Regroup</button><button id="print">
-<svg aria-hidden="true" class="icon" fill="currentColor" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-<path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zM432 248a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"></path>
-</svg>
+<svg aria-hidden="true" class="icon mi-print" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3H18V8M5 17H2V11Q2 8 5 8H19Q22 8 22 11V17H19M17 11H18"/><path class="mi-detail" d="M7 14H17V21H7Z"/></svg>
                   Print plan
                 </button>
 </div>
@@ -48,9 +44,7 @@
 
 
 <button id="full">
-<svg aria-hidden="true" class="icon" fill="currentColor" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-<path d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z"></path>
-</svg>
+<svg aria-hidden="true" class="icon mi-project" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3V9M15 3H21V9M3 15V21H9M21 15V21H15"/><path class="mi-detail" d="M8 9H16V15H8Z"/></svg>
               Project
             </button>
 </div>
@@ -76,7 +70,7 @@
                 <a href="index.html" class="footer-brand">
                     <img src="assets/logo.png" width="32" height="32" alt=""><span translate="no" dir="ltr" class="product-name">Miscift <span>Classroom</span></span>
                 </a>
-                <p>Run a classroom timer, pick names and plan group rotations on one screen.</p><p><a href="https://miscift.com/" translate="no">Miscift.com ↗</a></p>
+                <p>Set a classroom timer, draw a numbered seat or split the room into groups. Plan a rotation and put the next instruction on the projector for everyone to see.</p><p><a href="https://miscift.com/" translate="no">Miscift.com ↗</a></p>
                 <div class="social-icons" style="margin-top: 16px; display: flex; gap: 16px;">
                     <a href="https://github.com/micianaron/class-miscift-public" target="_blank" rel="noopener noreferrer" style="color: var(--color-text); text-decoration: none;"><i class="fa-brands fa-github"></i> GitHub</a>
                     <a href="https://x.com/misciftpublic" target="_blank" rel="noopener noreferrer" style="color: var(--color-text); text-decoration: none;"><i class="fa-brands fa-x-twitter"></i> Twitter</a>

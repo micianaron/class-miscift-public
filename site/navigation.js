@@ -17,11 +17,12 @@ document.addEventListener('DOMContentLoaded',()=>{const basePath='',localized=n=
     }
     trigger.onclick = () => showSearch(search.hidden);
     field.oninput = () => {
+        const taskLookup={"classroom-timer.html":["start a five minute quiet reading countdown","classroom timer","silent reading","time a two minute warm up","lesson countdown","bell work","count down the last minute of a quiz","exam timer","assessment time","time a short classroom break","break timer","transition time"],"random-name-picker.html":["choose a student to present first","random name picker","student selection","draw a name from a class list","name randomizer","turn taking","pick the next discussion speaker","student picker","discussion order","choose a numbered seat at random","random seat picker","anonymous participation"],"group-maker.html":["split 24 students into teams","random group maker","team assignment","pair students for a reading exercise","partner generator","paired work","make small groups for a workshop","team generator","collaborative learning","divide a class for a debate","class splitter","debate teams"],"station-rotation-planner.html":["plan four rotating activity stations","station planner","learning centers","schedule a science lab rotation","rotation timer","lab groups","organize groups for math stations","group rotation","math centers","arrange a circuit of classroom activities","station schedule","rotation chart"],"projector-board.html":["display instructions on a classroom screen","projector board","classroom display","show the next task to the whole room","teacher board","activity prompts","put a writing prompt on the projector","lesson display","writing activity","display a morning task on screen","class board","morning routine"]};
         const compact = text => text.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-        const query = compact(field.value);
+        const query = compact(field.value.trim().replace(/^(?:how do i|which browser tool can i use to)\s+/i,''));
         matches.replaceChildren();
         if (!query) return;
- const tools=misciftTools.filter(t=>[t.name,localized(t.name)].some(n=>compact(n).includes(query)));
+ const tools=misciftTools.filter(t=>[t.name,localized(t.name),...(taskLookup[t.path]||[])].some(n=>compact(n).includes(query)));
          for (const tool of tools) {
             const link = document.createElement('a');
             link.href = basePath + tool.path;
